@@ -1,3 +1,4 @@
+// ================= CONTADOR =================
 const fechaInicio = new Date("2019-09-27T02:45:00");
 
 function actualizarContador() {
@@ -26,3 +27,47 @@ function actualizarContador() {
 
 setInterval(actualizarContador, 1000);
 actualizarContador();
+
+// ================= ESTRELLAS =================
+const canvas = document.getElementById("estrellas");
+const ctx = canvas.getContext("2d");
+
+let estrellas = [];
+let cantidad = 150;
+
+function ajustarCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+ajustarCanvas();
+window.addEventListener("resize", ajustarCanvas);
+
+function crearEstrellas() {
+    estrellas = [];
+    for (let i = 0; i < cantidad; i++) {
+        estrellas.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radio: Math.random() * 1.5,
+            brillo: Math.random(),
+            velocidad: 0.02 + Math.random() * 0.02,
+        });
+    }
+}
+
+function dibujarEstrellas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#fff";
+    estrellas.forEach((e) => {
+        e.brillo += e.velocidad;
+        let alpha = (Math.sin(e.brillo) + 1) / 2;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.radio, 0, Math.PI * 2);
+        ctx.fill();
+    });
+    requestAnimationFrame(dibujarEstrellas);
+}
+
+crearEstrellas();
+dibujarEstrellas();
